@@ -36,6 +36,7 @@ TokenHub のドキュメントは、エンタープライズ Token Governance �
 | [テキスト埋め込み](embeddings.md) | アプリケーション開発者と管理者 | プロトコル設定、密ベクトル取得、ベクトル空間の互換性維持 |
 | [テキスト再ランキング](rerank.md) | アプリケーション開発者と管理者 | 文書の順位付け、料金設定、上流動作の検証 |
 | [Agent Token コスト API](agent-token-cost-api.md) | ローカルレポート Agent、プラットフォーム管理者 | 最小権限の分析 Credential を作成し、フィルター・集計・差分 Token コストを JSON/CSV で取得 |
+| [内部 MCP 認証コンテキスト API](internal-mcp-auth-context.md) | サービス間連携（Yootun MCP デプロイ） | コンソール ログインなしにネットワーク経由でプロジェクト API キーを検証し、保存済みキー ID を解決 |
 | [画像生成ガイド](user-guide.md#codex-サブスクリプション画像生成) | 画像モデルを利用するアプリケーション開発者 | 画像の生成と編集、非同期ジョブ、Codex サブスクリプション枠と OpenAI API 利用量の区別 |
 | [Codex を TokenHub に接続：Profile クイック設定](codex-tokenhub-profile-quick-start.md) | 分離 Profile のみを必要とする Codex ユーザー | Profile の作成、Key の設定、接続確認、復旧 |
 | [Codex を TokenHub に接続：4 つの設定方法と復旧](codex-tokenhub-configuration.md) | 接続方法を比較する Codex ユーザーおよび開発者 | Profile、プロセス単位の一時設定、CLI グローバル設定、デスクトップ設定 |

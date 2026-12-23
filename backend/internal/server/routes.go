@@ -47,6 +47,9 @@ func (s *Server) routes() {
 	s.registerDynamicGETRoute("/v1/image-assets/{asset_id}/content/{$}", s.handleImageAssetGet, jsonMethodNotAllowed(http.MethodGet))
 	s.mux.HandleFunc("/v1/image-assets/", s.handleImageAsset)
 	s.registerSingleMethodRoute(http.MethodGet, "/api/v1/analytics/token-costs", s.handleTokenCostAnalytics, jsonMethodNotAllowed(http.MethodGet))
+	// Internal cross-service surface (Yootun MCP auth-context verification). It
+	// is not part of the public gateway OpenAPI contract by design.
+	s.registerInternalMCPAuthContextRoute()
 
 	s.registerSingleMethodRoute(http.MethodPost, "/api/admin/auth/login", s.handleAdminLogin, jsonMethodNotAllowed(http.MethodPost))
 	s.registerSingleMethodRoute(http.MethodPost, "/api/admin/auth/logout", s.handleAdminLogout, jsonMethodNotAllowed(http.MethodPost))
