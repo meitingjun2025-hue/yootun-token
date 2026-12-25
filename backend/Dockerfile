@@ -3,6 +3,9 @@ ARG GO_IMAGE=golang:1.26-alpine
 
 FROM ${NODE_IMAGE} AS frontend-deps
 
+ARG NPM_REGISTRY=https://registry.npmjs.org
+ENV NPM_CONFIG_REGISTRY=$NPM_REGISTRY
+
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
@@ -35,10 +38,13 @@ FROM ${GO_IMAGE} AS backend-builder
 
 WORKDIR /src
 ARG GOPROXY=https://proxy.golang.org,direct
+ARG APK_MIRROR=""
 ARG TOKENHUB_VERSION=0.11.0
 ARG TOKENHUB_BUILD_TYPE=source
 ENV GOPROXY=$GOPROXY
-RUN apk add --no-cache gcc musl-dev
+# CI nodes inject a faster Alpine package mirror here; empty keeps the official CDN.
+RUN if [ -n "$APK_MIRROR" ]; then sed -i -E "s#^.*/(v[0-9]+\.[0-9]+/[a-z]+)#${APK_MIRROR}/alpine/\1#" /etc/apk/repositories; fi && \
+    apk add --no-cache gcc musl-dev
 COPY backend/go.mod ./backend/go.mod
 COPY backend/go.sum ./backend/go.sum
 COPY backend/cmd ./backend/cmd
