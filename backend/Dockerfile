@@ -1,4 +1,5 @@
 ARG NODE_IMAGE=node:22.23.1-bookworm-slim
+ARG GO_IMAGE=golang:1.26-alpine
 
 FROM ${NODE_IMAGE} AS frontend-deps
 
@@ -30,7 +31,7 @@ RUN npm run build && \
     cp -a public /out/frontend/public && \
     test -f /out/frontend/server.js
 
-FROM golang:1.26-alpine AS backend-builder
+FROM ${GO_IMAGE} AS backend-builder
 
 WORKDIR /src
 ARG GOPROXY=https://proxy.golang.org,direct
